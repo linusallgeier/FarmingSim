@@ -2,6 +2,8 @@ from rich.console import Console
 
 console = Console()
 
+# butchering
+
 money = 100
 day = 1
 pig_amount = 2
