@@ -94,7 +94,6 @@ def breed_animal(animal, cost_affector):
 while True:
     while not keyboard.is_pressed():
         print("\033c", end="")
-
         day = int((time.time() - start_time) // day_length)
 
         console.print("[bold green]MY FARM:[/bold green]")
@@ -171,3 +170,6 @@ while True:
                 selected_amount = int(input("How much meat do you want to sell? -> "))
                 meat_amount = max(0, meat_amount - selected_amount)
                 money += selected_amount * 5
+
+            else:
+                console.print("You don't have any meat to sell. Butcher animals to get new meat.")    
