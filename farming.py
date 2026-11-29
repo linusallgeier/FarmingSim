@@ -1,4 +1,5 @@
 from rich.console import Console
+import time
 
 console = Console()
 
@@ -7,6 +8,7 @@ day = 1
 pig_amount = 2
 cow_amount = 2
 chicken_amount = 2
+animal_amount = None
 pig_hunger = 0
 cow_hunger = 0
 chicken_hunger = 0
@@ -14,62 +16,72 @@ chicken_hunger = 0
 def feed_animal(animal):
     global money, pig_hunger, cow_hunger, chicken_hunger
 
-    selected_amount = int(input(f"How much food do you want to feed? -> "))
+    selected_amount = int(input("How much food do you want to feed? -> "))
     costs = selected_amount * 0.5
 
     if costs <= money:
         if animal == "pig":
-            pig_hunger -= selected_amount
+            pig_hunger = max(0, pig_hunger - selected_amount)
         elif animal == "cow":
-            cow_hunger -= selected_amount
+            cow_hunger = max(0, cow_hunger - selected_amount)
         elif animal == "chicken":
-            chicken_hunger -= selected_amount
+            chicken_hunger = max(0, chicken_hunger - selected_amount)
 
-        money -= costs
+        money = max(0, money - costs)
     else:
         console.print("[red]You do not have enough money for this purchase![/red]")
+        time.sleep(2)
 
 def butcher_animal(animal):
-    global pig_amount, cow_amount, chicken_amount
+    global pig_amount, cow_amount, chicken_amount, animal_amount
 
     selected_amount = int(input("How many do you want to butcher? -> "))
 
     if animal == "pig":
         if pig_amount - selected_amount < 2:
             console.print("[red]You are not able to own less than two animals. Otherwise you will not be able to reproduce animals.[/red]")
+            time.sleep(2)
             return
         pig_amount -= selected_amount
+        animal_amount = max(6, animal_amount - selected_amount)
 
     elif animal == "cow":
         if cow_amount - selected_amount < 2:
             console.print("[red]You are not able to own less than two animals. Otherwise you will not be able to reproduce animals.[/red]")
+            time.sleep(2)
             return
         cow_amount -= selected_amount
+        animal_amount = max(6, animal_amount - selected_amount)
 
     elif animal == "chicken":
         if chicken_amount - selected_amount < 2:
             console.print("[red]You are not able to own less than two animals. Otherwise you will not be able to reproduce animals.[/red]")
+            time.sleep(2)
             return
         chicken_amount -= selected_amount
+        animal_amount = max(6, animal_amount - selected_amount)
 
 def breed_animal(animal):
-    global money, pig_amount, cow_amount, chicken_amount
+    global money, pig_amount, cow_amount, chicken_amount, animal_amount
 
     selected_amount = int(input("How many do you want to breed? -> "))
-
     costs = selected_amount * 5
     
     if costs <= money:
         if animal == "pig":
             pig_amount += selected_amount
+            animal_amount = max(6, animal_amount - selected_amount)
         elif animal == "cow":
             cow_amount += selected_amount
+            animal_amount = max(6, animal_amount - selected_amount)
         elif animal == "chicken":
             chicken_amount += selected_amount
+            animal_amount = max(6, animal_amount - selected_amount)
 
-        money -= costs
+        money = max(0, money - costs)
     else:
         console.print("[red]You do not have enough money for this purchase![/red]")
+        time.sleep(2)
 
 while True:
     console.clear()
