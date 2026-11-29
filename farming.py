@@ -5,7 +5,7 @@ import keyboard
 console = Console()
 
 start_time = time.time()
-day_length = 5
+day_length = 30
 
 money = 100
 day = 1
@@ -92,7 +92,7 @@ def breed_animal(animal, cost_affector):
         time.sleep(2)
 
 while True:
-    while not keyboard.is_pressed():
+    while not keyboard.is_pressed("enter"):
         print("\033c", end="")
         day = int((time.time() - start_time) // day_length)
 
@@ -112,9 +112,9 @@ while True:
     console.print("[2] butcher animal")
     console.print("[3] breed animal")
     console.print("[4] sell meat")
-    selected_action = int(input("-> "))
+    selected_action = input("-> ")
 
-    if selected_action == 1:
+    if int(selected_action) == 1:
         console.print("Which animal do you want to feed?")
         console.print("[1] pig")
         console.print("[2] cow")
@@ -131,7 +131,7 @@ while True:
         elif int(selected_animal) == 3:
             feed_animal("chicken")
 
-    elif selected_action == 2:
+    elif int(selected_action) == 2:
         console.print("Which animal do you want to butcher?")
         console.print("[1] pig")
         console.print("[2] cow")
@@ -165,7 +165,7 @@ while True:
             elif int(selected_animal) == 3:
                 breed_animal("chicken", 1)
 
-    elif selected_action == 4:
+    elif int(selected_action) == 4:
             if meat_amount > 0:
                 selected_amount = int(input("How much meat do you want to sell? -> "))
                 meat_amount = max(0, meat_amount - selected_amount)
