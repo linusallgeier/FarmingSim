@@ -62,6 +62,25 @@ class Animal:
         elif self.kind == "chicken":
             chickens.append(child)
 
+    def next_day():
+        global day
+        day += 1
+
+        for pig in pigs:
+            pig.hunger += 1
+            if pig.hunger >= pig.hunger_limit:
+                pig.die("pig")
+
+        for cow in cows:
+            cow.hunger += 1
+            if cow.hunger >= cow.hunger_limit:
+                cow.die("cow")
+
+        for chicken in chickens:
+            chicken.hunger += 1
+            if chicken.hunger >= chicken.hunger_limit:
+                chicken.die("chicken")
+
 pigs.append(Animal("pig", 10, 65))
 pigs.append(Animal("pig", 10, 65))  
 cows.append(Animal("cow", 20, 250))
@@ -89,6 +108,7 @@ while True:
     console.print("[2] butcher animal")
     console.print("[3] breed animal")
     console.print("[4] sell meat")
+    console.print("[5] next day")
     selected_action = int(input("-> "))
 
     if selected_action == 1:
@@ -153,3 +173,6 @@ while True:
             money += selected_amount * 5
         else:
             console.print("You don't have any meat to sell. Butcher animals to get new meat.")
+
+    elif selected_action == 5:
+        Animal.next_day()
