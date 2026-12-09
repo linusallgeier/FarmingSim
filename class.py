@@ -5,6 +5,7 @@ console = Console()
 money = 100
 day = 1
 meat_amount = 0
+fodder_amount = 0
 pigs = []
 cows = []
 chickens = []
@@ -81,14 +82,16 @@ while True:
     console.print(" ".join(f"[{cow.hunger}]" for cow in cows))
     console.print(f"CHICKENS: {len(chickens)}")
     console.print(" ".join(f"[{chicken.hunger}]" for chicken in chickens[:20]))
-    console.print(f"MEAT: {meat_amount} kg\n\n")
+    console.print(f"MEAT: {meat_amount} kg")
+    console.print(f"FODDER: {fodder_amount} kg\n\n")
 
 
     console.print("[bold green]MENU:[/bold green]")
     console.print("[1] feed animal")
     console.print("[2] butcher animal")
     console.print("[3] breed animal")
-    console.print("[4] sell meat")
+    console.print("[4] buy food")
+    console.print("[5] sell meat")
     selected_action = int(input("-> "))
 
     if selected_action == 1:
@@ -150,6 +153,15 @@ while True:
 
 
     elif selected_action == 4:
+        selected_amount = int(input("How much fodder do you want to buy? -> "))
+        costs = selected_amount * 3
+        if costs <= money:
+            fodder_amount += selected_amount
+            money -= costs
+        else:
+            console.print("You don't have enough money to buy this much fodder.")
+  
+    elif selected_action == 5:
         if meat_amount > 0:
             selected_amount = int(input("How much meat do you want to sell? -> "))
             meat_amount = max(0, meat_amount - selected_amount)
