@@ -159,14 +159,11 @@ while True:
         selected_animal = int(input("-> "))
 
         if selected_animal == 1:
-            for pig in pigs[:selected_amount]:
-                pigs[0].breed(pigs[1])
+            pigs[0].breed(pigs[1])
         elif selected_animal == 2:
-            for cow in cows[:selected_amount]:
-                cows[0].breed(cows[1])
+            cows[0].breed(cows[1])
         elif selected_animal == 3:
-            for chicken in chickens[:selected_amount]:
-                chickens[0].breed(chickens[1])
+            chickens[0].breed(chickens[1])
 
 
     elif selected_action == 4:
