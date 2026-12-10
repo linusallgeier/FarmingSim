@@ -6,6 +6,7 @@ money = 100
 day = 1
 meat_amount = 0
 fodder_amount = 0
+daily_action_limit = 5
 pigs = []
 cows = []
 chickens = []
@@ -64,7 +65,7 @@ class Animal:
             chickens.append(child)
 
     def next_day():
-        global day
+        global day, daily_action_limit
         day += 1
 
         for pig in pigs:
@@ -81,6 +82,8 @@ class Animal:
             chicken.hunger += 1
             if chicken.hunger >= chicken.hunger_limit:
                 chicken.die("chicken")
+
+        daily_action_limit = 5
 
 pigs.append(Animal("pig", 10, 65))
 pigs.append(Animal("pig", 10, 65))  
@@ -106,13 +109,21 @@ while True:
 
 
     console.print("[bold green]MENU:[/bold green]")
-    console.print("[1] feed animal")
-    console.print("[2] butcher animal")
-    console.print("[3] breed animal")
-    console.print("[4] buy food")
-    console.print("[5] sell meat")
-    console.print("[6] next day")
-    selected_action = int(input("-> "))
+
+    if daily_action_limit <= 0:
+        console.print("[red]You have reached your daily action limit. Please proceed to the next day.[/red]")
+        input("Press Enter to continue...")
+        Animal.next_day()
+        continue
+    else:
+        console.print(f"[yellow]{daily_action_limit} actions remaining[/yellow]")
+        console.print("[1] feed animal")
+        console.print("[2] butcher animal")
+        console.print("[3] breed animal")
+        console.print("[4] buy food")
+        console.print("[5] sell meat")
+        console.print("[6] next day")
+        selected_action = int(input("-> "))
 
     if selected_action == 1:
         selected_amount = int(input("How many do you want to feed? -> "))
@@ -133,6 +144,8 @@ while True:
             for chicken in chickens[:selected_amount]:
                 chicken.feed()
 
+        daily_action_limit -= 1
+
     elif selected_action == 2:
         selected_amount = int(input("How many do you want to butcher? -> "))
         console.print("Which animal do you want to butcher?")
@@ -151,6 +164,8 @@ while True:
         elif selected_animal == 3:
             for chicken in chickens[:selected_amount]:
                 chicken.butcher()
+
+        daily_action_limit -= 1
 
     elif int(selected_action) == 3:
         selected_amount = int(input("How many do you want to breed? -> "))
@@ -171,6 +186,7 @@ while True:
             for chicken in chickens[:selected_amount]:
                 chickens[0].breed(chickens[1])
 
+        daily_action_limit -= 1
 
     elif selected_action == 4:
         selected_amount = int(input("How much fodder do you want to buy? -> "))
@@ -180,12 +196,16 @@ while True:
             money -= costs
         else:
             console.print("You don't have enough money to buy this much fodder.")
+
+        daily_action_limit -= 1
   
     elif selected_action == 5:
         if meat_amount > 0:
             selected_amount = int(input("How much meat do you want to sell? -> "))
             meat_amount = max(0, meat_amount - selected_amount)
-            money += selected_amount * 5
+            money += selected_amount * 5  
+
+            daily_action_limit -= 1  
         else:
             console.print("You don't have any meat to sell. Butcher animals to get new meat.")
 
