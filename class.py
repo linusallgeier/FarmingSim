@@ -1,4 +1,5 @@
 from rich.console import Console
+import time
 
 console = Console()
 
@@ -6,6 +7,7 @@ money = 100
 day = 1
 meat_amount = 0
 fodder_amount = 0
+actions_remaining = 5
 pigs = []
 cows = []
 chickens = []
@@ -18,18 +20,23 @@ class Animal:
         self.meat_per_animal = meat_per_animal
 
     def feed(self):
+        global actions_remaining
         self.hunger = max(0, self.hunger - 1)
+        actions_remaining = max(0, actions_remaining - 1)
+       
 
-    def die(self, kind): 
+    def die(self, kind):
+        global actions_remaining 
         if kind == "pig":
             pigs.remove(self)
         elif kind == "cow":
             cows.remove(self)
         elif kind == "chicken":
             chickens.remove(self)
+      
 
     def butcher(self):
-        global meat_amount
+        global meat_amount, actions_remaining
 
         if self.kind == "pig":
             selected_list = pigs
@@ -43,9 +50,12 @@ class Animal:
             return
         
         meat_amount += self.meat_per_animal
-        self.die(self.kind)            
+        self.die(self.kind)  
+
+        actions_remaining = max(0, actions_remaining - 1)          
         
     def breed(self, breed_partner):
+        global actions_remaining
         if self.kind != breed_partner.kind:
             console.print("[red]Cannot breed different kinds of animals![/red]")
             return
@@ -63,9 +73,13 @@ class Animal:
         elif self.kind == "chicken":
             chickens.append(child)
 
+        actions_remaining = max(0, actions_remaining - 1)    
+
     def next_day():
-        global day
+        global day, actions_remaining
         day += 1
+        actions_remaining = 5
+
 
         for pig in pigs:
             pig.hunger += 1
@@ -102,7 +116,8 @@ while True:
     console.print(f"CHICKENS: {len(chickens)}")
     console.print(" ".join(f"[{chicken.hunger}]" for chicken in chickens[:20]))
     console.print(f"MEAT: {meat_amount} kg")
-    console.print(f"FODDER: {fodder_amount} kg\n\n")
+    console.print(f"FODDER: {fodder_amount} kg")
+    console.print(f"{actions_remaining} actions left\n\n")
 
 
     console.print("[bold green]MENU:[/bold green]")
@@ -115,79 +130,108 @@ while True:
     selected_action = int(input("-> "))
 
     if selected_action == 1:
-        selected_amount = int(input("How many do you want to feed? -> "))
-        console.print("Which animal do you want to feed?")
-        console.print("[1] pig")
-        console.print("[2] cow")
-        console.print("[3] chicken")
+        if actions_remaining != 0:
+            selected_amount = int(input("How many do you want to feed? -> "))
+            console.print("Which animal do you want to feed?")
+            console.print("[1] pig")
+            console.print("[2] cow")
+            console.print("[3] chicken")
 
-        selected_animal = int(input("-> "))
+            selected_animal = int(input("-> "))
 
-        if selected_animal == 1:
-            for pig in pigs[:selected_amount]:
-                pig.feed()
-        elif selected_animal == 2:
-            for cow in cows[:selected_amount]:
-                cow.feed()
-        elif selected_animal == 3:
-            for chicken in chickens[:selected_amount]:
-                chicken.feed()
+            if selected_animal == 1:
+                for pig in pigs[:selected_amount]:
+                    pig.feed()
+            elif selected_animal == 2:
+                for cow in cows[:selected_amount]:
+                    cow.feed()
+            elif selected_animal == 3:
+                for chicken in chickens[:selected_amount]:
+                    chicken.feed()
+
+        else:
+            console.print("You don't have any actions remaining for today, go to sleep!") 
+            time.sleep(1)           
 
     elif selected_action == 2:
-        selected_amount = int(input("How many do you want to butcher? -> "))
-        console.print("Which animal do you want to butcher?")
-        console.print("[1] pig")
-        console.print("[2] cow")
-        console.print("[3] chicken")
+        if selected_action != 0:
+            selected_amount = int(input("How many do you want to butcher? -> "))
+            console.print("Which animal do you want to butcher?")
+            console.print("[1] pig")
+            console.print("[2] cow")
+            console.print("[3] chicken")
 
-        selected_animal = int(input("-> "))         
+            selected_animal = int(input("-> "))         
 
-        if selected_animal == 1:
-            for pig in pigs[:selected_amount]:
-                pig.butcher()
-        elif selected_animal == 2:
-            for cow in cows[:selected_amount]:
-                cow.butcher()
-        elif selected_animal == 3:
-            for chicken in chickens[:selected_amount]:
-                chicken.butcher()
+            if selected_animal == 1:
+                for pig in pigs[:selected_amount]:
+                    pig.butcher()
+            elif selected_animal == 2:
+                for cow in cows[:selected_amount]:
+                    cow.butcher()
+            elif selected_animal == 3:
+                for chicken in chickens[:selected_amount]:
+                    chicken.butcher()
+
+        else:
+            console.print("You don't have any actions remaining for today, go to sleep!")
+            time.sleep(1)
 
     elif int(selected_action) == 3:
-        selected_amount = int(input("How many do you want to breed? -> "))
-        console.print("Which animal do you want to breed?")
-        console.print("[1] pig")
-        console.print("[2] cow")
-        console.print("[3] chicken")
+        if actions_remaining != 0:
+            selected_amount = int(input("How many do you want to breed? -> "))
+            console.print("Which animal do you want to breed?")
+            console.print("[1] pig")
+            console.print("[2] cow")
+            console.print("[3] chicken")
 
-        selected_animal = int(input("-> "))
+            selected_animal = int(input("-> "))
 
-        if selected_animal == 1:
-            for pig in pigs[:selected_amount]:
-                pigs[0].breed(pigs[1])
-        elif selected_animal == 2:
-            for cow in cows[:selected_amount]:
-                cows[0].breed(cows[1])
-        elif selected_animal == 3:
-            for chicken in chickens[:selected_amount]:
-                chickens[0].breed(chickens[1])
+            if selected_animal == 1:
+                for pig in pigs[:selected_amount]:
+                    pigs[0].breed(pigs[1])
+            elif selected_animal == 2:
+                for cow in cows[:selected_amount]:
+                    cows[0].breed(cows[1])
+            elif selected_animal == 3:
+                for chicken in chickens[:selected_amount]:
+                    chickens[0].breed(chickens[1])
+
+        else:
+            console.print("You don't have any actions remaining for today, go to sleep!")  
+            time.sleep(1)          
 
 
     elif selected_action == 4:
-        selected_amount = int(input("How much fodder do you want to buy? -> "))
-        costs = selected_amount * 3
-        if costs <= money:
-            fodder_amount += selected_amount
-            money -= costs
+        if actions_remaining != 0:
+            selected_amount = int(input("How much fodder do you want to buy? -> "))
+            costs = selected_amount * 3
+            if costs <= money:
+                fodder_amount += selected_amount
+                money -= costs
+                actions_remaining -= 1
+            else:
+                console.print("You don't have enough money to buy this much fodder.")
+
         else:
-            console.print("You don't have enough money to buy this much fodder.")
+            console.print("You don't have any actions remaining for today, go to sleep!")
+            time.sleep(1)        
   
     elif selected_action == 5:
-        if meat_amount > 0:
-            selected_amount = int(input("How much meat do you want to sell? -> "))
-            meat_amount = max(0, meat_amount - selected_amount)
-            money += selected_amount * 5
+        if actions_remaining != 0:
+            if meat_amount > 0:
+                selected_amount = int(input("How much meat do you want to sell? -> "))
+                meat_amount = max(0, meat_amount - selected_amount)
+                money += selected_amount * 5
+                actions_remaining -= 1
+            else:
+                console.print("You don't have any meat to sell. Butcher animals to get new meat.")
+
         else:
-            console.print("You don't have any meat to sell. Butcher animals to get new meat.")
+            console.print("You don't have any actions remaining for today, go to sleep!")
+            time.sleep(1)
+                   
 
     elif selected_action == 6:
         Animal.next_day()
+        
