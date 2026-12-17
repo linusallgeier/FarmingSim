@@ -96,6 +96,8 @@ class Animal:
             if chicken.hunger >= chicken.hunger_limit:
                 chicken.die("chicken")
 
+        daily_action_limit = 5
+
 pigs.append(Animal("pig", 10, 65))
 pigs.append(Animal("pig", 10, 65))  
 cows.append(Animal("cow", 20, 250))
@@ -121,13 +123,21 @@ while True:
 
 
     console.print("[bold green]MENU:[/bold green]")
-    console.print("[1] feed animal")
-    console.print("[2] butcher animal")
-    console.print("[3] breed animal")
-    console.print("[4] buy food")
-    console.print("[5] sell meat")
-    console.print("[6] next day")
-    selected_action = int(input("-> "))
+
+    if daily_action_limit <= 0:
+        console.print("[red]You have reached your daily action limit. Please proceed to the next day.[/red]")
+        input("Press Enter to continue...")
+        Animal.next_day()
+        continue
+    else:
+        console.print(f"[yellow]{daily_action_limit} actions remaining[/yellow]")
+        console.print("[1] feed animal")
+        console.print("[2] butcher animal")
+        console.print("[3] breed animal")
+        console.print("[4] buy food")
+        console.print("[5] sell meat")
+        console.print("[6] next day")
+        selected_action = int(input("-> "))
 
     if selected_action == 1:
         if actions_remaining != 0:
@@ -153,6 +163,8 @@ while True:
             console.print("You don't have any actions remaining for today, go to sleep!") 
             time.sleep(1)           
 
+        daily_action_limit -= 1
+
     elif selected_action == 2:
         if selected_action != 0:
             selected_amount = int(input("How many do you want to butcher? -> "))
@@ -176,6 +188,8 @@ while True:
         else:
             console.print("You don't have any actions remaining for today, go to sleep!")
             time.sleep(1)
+
+        daily_action_limit -= 1
 
     elif int(selected_action) == 3:
         if actions_remaining != 0:
@@ -201,6 +215,7 @@ while True:
             console.print("You don't have any actions remaining for today, go to sleep!")  
             time.sleep(1)          
 
+        daily_action_limit -= 1
 
     elif selected_action == 4:
         if actions_remaining != 0:
