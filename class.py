@@ -20,6 +20,19 @@ class Farm:
             "chicken": []
         }
 
+    def animals_by_index(self, index):
+         match index:
+            case 0:
+                return self.animals["pig"]
+            case 1:
+                return self.animals["cow"]
+            case 2: 
+                return self.animals["chicken"]                
+
+    def count_animals_by_index(self, index):
+        return len(self.animals_by_index(index))
+
+
 farm = Farm()
 
 class Animal:
@@ -232,7 +245,7 @@ while True:
 
             console.print("Please select an amount to feed:")
 
-            selected_amount = input_integer("-> ", min_value=1, max_value=len(farm.animals[selected_animal]))
+            selected_amount = input_integer("-> ", min_value=1, max_value=farm.count_animals_by_index(selected_animal))
 
             if selected_amount is False:
                 continue
@@ -255,7 +268,7 @@ while True:
 
             console.print("Please select an amount to butcher:")
 
-            selected_amount = input_integer("-> ", min_value=1, max_value=len(farm.animals[selected_animal]))
+            selected_amount = input_integer("-> ", min_value=1, max_value=farm.count_animals_by_index(selected_animal))
 
             if selected_amount is False:
                 continue
@@ -278,7 +291,7 @@ while True:
 
             console.print("Please select an amount to breed:")
 
-            selected_amount = input_integer("-> ", min_value=1, max_value=len(farm.animals[selected_animal]))
+            selected_amount = input_integer("-> ", min_value=1, max_value=farm.count_animals_by_index(selected_animal))
 
             if selected_amount is False:    
                 continue
